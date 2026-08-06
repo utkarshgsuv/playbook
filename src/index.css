@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Surface levels: light gray canvas, white "raised" cards/sections — Grafana-style layering, inverted for light mode */
+  --color-bg-0: #f2f4f8;
+  --color-bg-1: #ffffff;
+  --color-bg-2: #f7f9fc;
+  --color-bg-3: #eef2f7;
+
+  /* Borders: solid grays (not translucency) so hairlines register against white */
+  --color-border-1: #e5e9f0;
+  --color-border-2: #d3dae5;
+  --color-border-3: #a7b1c2;
+
+  /* Text levels */
+  --color-text-0: #0e1726;
+  --color-text-1: #4a5568;
+  --color-text-2: #74809a;
+  --color-text-3: #a3acbd;
+
+  /* Brand: First Citizens Bank — Amsterdam navy (primary/header), Spanish Blue (interactive accent) */
+  --color-navy: #02214f;
+  --color-navy-ink: #051a3a;
+
+  --color-accent: #006dba;
+  --color-accent-dim: #006dba14;
+  --color-accent-text: #045c96;
+
+  /* Semantic priority colors — reserved exclusively for priority/status meaning. p1 doubles as brand Cranberry. */
+  --color-p1: #e02140;
+  --color-p1-bg: #e0214012;
+  --color-p1-border: #e0214050;
+
+  --color-p2: #f5a623;
+  --color-p2-ink: #92400e;
+  --color-p2-bg: #f5a62316;
+  --color-p2-border: #f5a62360;
+
+  --color-p3: #c9a400;
+  --color-p3-ink: #7a5f00;
+  --color-p3-bg: #c9a40016;
+  --color-p3-border: #c9a40060;
+
+  --color-success: #15803d;
+  --color-success-bg: #15803d14;
+  --color-success-border: #15803d45;
+
+  --radius-xs: 2px;
+  --radius-none: 0px;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-0);
+  color: var(--color-text-0);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--color-accent-dim);
+  color: var(--color-text-0);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-0);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-3);
+  border: 2px solid var(--color-bg-0);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-2);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.transition-fast {
+  transition: all 150ms ease;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: fade-in 150ms ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-toast-in {
+  animation: toast-in 150ms ease;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+}
+.animate-skeleton {
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
